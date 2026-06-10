@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-box">
+
+    <h1>🎯 Number Guess Game</h1>
+
+    <p>Guess a number between <b>1 and 100</b></p>
+
+    <h3>Attempts Left: <span id="attempts">10</span></h3>
+
+    <input type="number" id="guess" placeholder="Enter Number">
+
+    <br>
+
+    <button class="play-btn" onclick="checkGuess()">
+        Guess
+    </button>
+
+    <button class="play-btn" onclick="newGame()">
+        New Game
+    </button>
+
+    <br>
+
+    <button class="back-btn" onclick="location.href='index.html'">
+        ← Back
+    </button>
+
+    <h2 id="result"></h2>
+
+    <h3>🏆 Score: <span id="score">0</span></h3>
+
+</div>
+
+<script>
+
+let secretNumber;
+let attempts;
+let score = 0;
+
+startGame();
+
+function startGame(){
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    attempts = 10;
+
+    document.getElementById("attempts").innerText = attempts;
+    document.getElementById("result").innerText = "";
+    document.getElementById("guess").value = "";
+}
+
+function checkGuess(){
+
+    let guess = Number(document.getElementById("guess").value);
+
+    if(!guess){
+        document.getElementById("result").innerText =
+        "⚠ Enter a number!";
+        return;
+    }
+
+    attempts--;
+
+    document.getElementById("attempts").innerText = attempts;
+
+    if(guess === secretNumber){
+
+        score += 10;
+
+        document.getElementById("score").innerText = score;
+
+        document.getElementById("result").innerHTML =
+        "🎉 Congratulations! You guessed it!";
+
+        return;
+    }
+
+    if(attempts <= 0){
+
+        document.getElementById("result").innerHTML =
+        "💀 Game Over! Number was " + secretNumber;
+
+        return;
+    }
+
+    if(guess > secretNumber){
+
+        document.getElementById("result").innerHTML =
+        "📈 Too High!";
+
+    }else{
+
+        document.getElementById("result").innerHTML =
+        "📉 Too Low!";
+    }
+}
+
+function newGame(){
+    startGame();
+}
+
+</script>
+
+</body>
+</html>
